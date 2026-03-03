@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Style On Lease — Rental Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0a0a0a;--bg2:#111111;--bg3:#161616;--border:rgba(255,255,255,0.07);--gold:#c9a96e;--gold-light:#e8c98a;--text:#e8e2d9;--muted:#7a7570;--white:#f5f1eb;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s;}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid rgba(201,169,110,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.6rem 3rem;background:linear-gradient(to bottom,rgba(10,10,10,.95),transparent);backdrop-filter:blur(2px);transition:background .3s;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;letter-spacing:.12em;color:var(--white);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:24px;height:1px;background:var(--text);display:block;}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0 2rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(201,169,110,.06) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 20% 80%,rgba(201,169,110,.04) 0%,transparent 60%);}
+.hero-grain{position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");}
+.hero-line-l,.hero-line-r{position:absolute;top:50%;width:1px;height:180px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);opacity:.25;transform:translateY(-50%);}
+.hero-line-l{left:8%;}.hero-line-r{right:8%;}
+.hero-inner{text-align:center;position:relative;z-index:1;animation:fadeUp 1.2s cubic-bezier(.16,1,.3,1) both;}
+.hero-eyebrow{display:inline-block;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.3);padding:.4rem 1.2rem;margin-bottom:2rem;animation:fadeUp 1s .2s both;}
+.hero-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,8rem);font-weight:300;line-height:1;color:var(--white);margin-bottom:1.8rem;animation:fadeUp 1s .35s both;}
+.hero-headline em{font-style:italic;color:var(--gold);}
+.hero-tagline{font-size:clamp(.85rem,2vw,1rem);color:var(--muted);letter-spacing:.08em;max-width:480px;margin:0 auto 3rem;line-height:1.8;animation:fadeUp 1s .5s both;}
+.hero-cta{display:inline-flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s .65s both;}
+.btn{display:inline-block;text-decoration:none;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:.9rem 2.2rem;transition:all .3s;font-family:'DM Sans',sans-serif;}
+.btn-gold{background:var(--gold);color:#0a0a0a;font-weight:500;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{border:1px solid rgba(201,169,110,.4);color:var(--gold);}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,169,110,.05);transform:translateY(-2px);}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeUp 1s 1s both;}
+.scroll-hint span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s infinite;}
+section{padding:7rem 2rem;}
+.section-label{font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:1rem;}
+.section-label::after{content:'';flex:1;max-width:40px;height:1px;background:var(--gold);opacity:.4;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;line-height:1.15;color:var(--white);}
+.section-title em{font-style:italic;color:var(--gold);}
+.container{max-width:1200px;margin:0 auto;}
+.gold-divider{width:40px;height:1px;background:var(--gold);opacity:.4;margin:2rem 0;}
+/* UPLOAD SLOT */
+.uslot{position:relative;overflow:hidden;cursor:pointer;background:var(--bg3);display:block;width:100%;height:100%;}
+.uslot input[type=file]{display:none;}
+.uslot-ph{width:100%;height:100%;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;background:linear-gradient(135deg,#111 0%,#161410 100%);transition:background .25s;pointer-events:none;}
+.uslot:hover .uslot-ph{background:linear-gradient(135deg,#161210 0%,#1c1810 100%);}
+.uslot-ph svg{transition:opacity .25s;}
+.uslot:hover .uslot-ph svg{opacity:.65!important;}
+.ph-name{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.ph-hint{font-size:.54rem;letter-spacing:.14em;color:rgba(201,169,110,.5);margin-top:-.2rem;}
+.uslot img.uimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+.uslot:hover img.uimg{transform:scale(1.06);}
+.uslot-overlay{position:absolute;inset:0;pointer-events:none;background:rgba(0,0,0,0);transition:background .3s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;}
+.uslot-icon{opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s;display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.uslot-icon span{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.uslot.filled:hover .uslot-overlay{background:rgba(0,0,0,.45);}
+.uslot.filled:hover .uslot-icon{opacity:1;transform:translateY(0);}
+.uslot-rm{position:absolute;top:.55rem;left:.55rem;z-index:20;background:rgba(10,10,10,.9);border:1px solid rgba(201,169,110,.3);color:var(--gold);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .5rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:border-color .2s;display:none;}
+.uslot-rm:hover{border-color:var(--gold);}
+.uslot.filled .uslot-rm{display:block;}
+.uslot-meta{position:absolute;bottom:0;left:0;right:0;padding:.85rem 1rem;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,transparent 100%);opacity:0;transition:opacity .3s;pointer-events:none;}
+.uslot.filled:hover .uslot-meta{opacity:1;}
+.uslot-meta-name{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.uslot-meta-price{font-size:.68rem;color:var(--text);margin-top:.15rem;}
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-visual{position:relative;}
+.about-img-wrap{aspect-ratio:3/4;border:1px solid var(--border);overflow:hidden;}
+.about-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;width:130px;height:130px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Cormorant Garamond',serif;color:#0a0a0a;z-index:2;pointer-events:none;}
+.about-badge .big{font-size:2rem;font-weight:600;line-height:1;}
+.about-badge .small{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;text-align:center;}
+.about-content{padding:1rem 0;}
+.about-content .section-title{margin-bottom:1.5rem;}
+.about-text{color:var(--muted);font-size:.95rem;line-height:1.9;margin-bottom:1.4rem;}
+.about-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--gold);line-height:1;}
+.stat-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+/* ARRIVALS */
+#arrivals{background:var(--bg);}
+.gallery-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;}
+.bulk-btn{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.35);padding:.75rem 1.5rem;background:transparent;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;}
+.bulk-btn:hover{background:rgba(201,169,110,.07);border-color:var(--gold);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+.g-slot{aspect-ratio:3/4;}
+.add-tile{aspect-ratio:3/4;background:var(--bg3);border:1px dashed rgba(201,169,110,.22);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;cursor:pointer;transition:border-color .25s,background .25s;}
+.add-tile:hover{border-color:var(--gold);background:rgba(201,169,110,.04);}
+.add-tile p{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.add-tile svg{opacity:.4;}
+/* PORTFOLIO */
+#portfolio{background:var(--bg2);}
+.pf-filter{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0 2.5rem;}
+.filter-btn{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;padding:.45rem 1.1rem;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.06);}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.p-slot{aspect-ratio:3/4;}
+.p-slot.featured{grid-column:span 2;aspect-ratio:unset;min-height:430px;}
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:2rem;}
+.lightbox.open{display:flex;}
+.lightbox img{max-height:85vh;max-width:90vw;object-fit:contain;}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid var(--border);color:var(--text);font-size:1.1rem;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.lb-close:hover{border-color:var(--gold);color:var(--gold);}
+/* CONTACT */
+#contact{background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:start;}
+.contact-info{padding-top:1rem;}
+.contact-info .section-title{margin-bottom:1.5rem;}
+.contact-text{color:var(--muted);font-size:.92rem;line-height:1.9;margin-bottom:2.5rem;}
+.contact-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.4rem;}
+.contact-detail-icon{width:36px;height:36px;border:1px solid rgba(201,169,110,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-detail-icon svg{width:14px;height:14px;color:var(--gold);}
+.contact-detail-text{font-size:.82rem;color:var(--muted);line-height:1.6;}
+.contact-detail-text strong{display:block;color:var(--text);font-weight:400;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem;}
+.cform{background:var(--bg2);border:1px solid var(--border);padding:3rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{margin-bottom:1.4rem;}
+.form-group label{display:block;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:.85rem 1rem;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(201,169,110,.5);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted);}
+.form-group textarea{resize:vertical;min-height:110px;}
+.form-group select option{background:var(--bg3);}
+.form-submit{width:100%;padding:1rem;background:var(--gold);color:#0a0a0a;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:background .25s,transform .2s;}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-1px);}
+.form-success{display:none;text-align:center;padding:2rem;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;letter-spacing:.15em;color:var(--white);margin-bottom:1.2rem;}
+.footer-logo span{color:var(--gold);}
+.footer-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.footer-links a{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:.72rem;color:var(--muted);opacity:.6;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+@media(max-width:900px){
+  nav{padding:1.4rem 1.5rem;}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg2);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .about-badge{width:100px;height:100px;bottom:-1rem;right:-.5rem;}
+  .about-badge .big{font-size:1.6rem;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .portfolio-grid{grid-template-columns:1fr 1fr;}
+  .p-slot.featured{grid-column:span 2;}
+  .contact-grid{grid-template-columns:1fr;gap:3rem;}
+  .cform{padding:2rem 1.5rem;}
+  .form-row{grid-template-columns:1fr;}
+  .about-stats{gap:1.5rem;}
+  .hero-line-l,.hero-line-r{display:none;}
+}
+@media(max-width:540px){
+  section{padding:5rem 1.2rem;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .p-slot.featured{grid-column:span 1;min-height:280px;}
+  .about-stats{flex-direction:column;gap:1.2rem;}
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">Style<span> On Lease</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#arrivals">New Arrivals</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line-l"></div>
+  <div class="hero-line-r"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Premium Rental Fashion</div>
+    <h1 class="hero-headline">Wear the<br><em>Finest,</em><br>Own Nothing</h1>
+    <p class="hero-tagline">Curated designer outfits for every occasion — rent, wear, return. Fashion without commitment.</p>
+    <div class="hero-cta">
+      <a href="#arrivals" class="btn btn-gold">Explore Collection</a>
+      <a href="#contact" class="btn btn-outline">Book a Styling</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <div class="uslot" id="ab" onclick="slotClick('ab')">
+            <input type="file" id="ab-f" accept="image/*" onchange="slotLoad('ab')"/>
+            <div class="uslot-ph">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p class="ph-name">Brand Photo</p><p class="ph-hint">Click to upload</p>
+            </div>
+            <div class="uslot-overlay"><div class="uslot-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Change Photo</span>
+            </div></div>
+            <button class="uslot-rm" onclick="slotRemove(event,'ab')">&#x2715; Remove</button>
+          </div>
+        </div>
+        <div class="about-badge"><div class="big">5+</div><div class="small">Years of<br>Fashion</div></div>
+      </div>
+      <div class="about-content">
+        <div class="section-label reveal">Our Story</div>
+        <h2 class="section-title reveal d1">Fashion is <em>Fleeting.</em><br>Style is Forever.</h2>
+        <div class="gold-divider reveal d1"></div>
+        <p class="about-text reveal d2">Style On Lease was born from a simple idea — every person deserves to wear extraordinary fashion without the extraordinary price tag. We source the finest designer outfits to bring you a curated rental experience that feels nothing short of ownership.</p>
+        <p class="about-text reveal d2">From bridal ensembles to festive looks, cocktail gowns to indo-western sets — our collection is refreshed every season to keep you ahead of every trend.</p>
+        <div class="about-stats reveal d3">
+          <div><div class="stat-num">500+</div><div class="stat-label">Designer Pieces</div></div>
+          <div><div class="stat-num">2K+</div><div class="stat-label">Happy Clients</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-label">Dry Cleaned</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arrivals">
+  <div class="container">
+    <div class="gallery-header">
+      <div>
+        <div class="section-label reveal">Fresh In</div>
+        <h2 class="section-title reveal d1">New <em>Arrivals</em></h2>
+      </div>
+      <label class="bulk-btn reveal d2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload Multiple
+        <input type="file" accept="image/*" multiple style="display:none" onchange="bulkFill(event)"/>
+      </label>
+    </div>
+    <div class="gallery-grid" id="arrivalsGrid">
+      <div class="uslot g-slot" id="a0" onclick="slotClick('a0')">
+        <input type="file" id="a0-f" accept="image/*" onchange="slotLoad('a0')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p class="ph-name">Outfit 01</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'a0')">&#x2715;</button>
+      </div>
+      <div class="uslot g-slot" id="a1" onclick="slotClick('a1')">
+        <input type="file" id="a1-f" accept="image/*" onchange="slotLoad('a1')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p class="ph-name">Outfit 02</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'a1')">&#x2715;</button>
+      </div>
+      <div class="uslot g-slot" id="a2" onclick="slotClick('a2')">
+        <input type="file" id="a2-f" accept="image/*" onchange="slotLoad('a2')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p class="ph-name">Outfit 03</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'a2')">&#x2715;</button>
+      </div>
+      <div class="uslot g-slot" id="a3" onclick="slotClick('a3')">
+        <input type="file" id="a3-f" accept="image/*" onchange="slotLoad('a3')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p class="ph-name">Outfit 04</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'a3')">&#x2715;</button>
+      </div>
+      <div class="add-tile" id="addTile" onclick="addSlot()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <p>Add More</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="section-label reveal">Our Collection</div>
+    <h2 class="section-title reveal d1">Clothes Rental <em>Portfolio</em></h2>
+    <div class="pf-filter reveal d2">
+      <button class="filter-btn active" onclick="filterPF('all',this)">All</button>
+      <button class="filter-btn" onclick="filterPF('bridal',this)">Bridal</button>
+      <button class="filter-btn" onclick="filterPF('festive',this)">Festive</button>
+      <button class="filter-btn" onclick="filterPF('cocktail',this)">Cocktail</button>
+      <button class="filter-btn" onclick="filterPF('indo-western',this)">Indo-Western</button>
+    </div>
+    <div class="portfolio-grid reveal d2" id="pfGrid">
+      <div class="uslot p-slot featured" data-cat="bridal" id="p0" onclick="slotClick('p0')">
+        <input type="file" id="p0-f" accept="image/*" onchange="slotLoad('p0')"/>
+        <div class="uslot-ph"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p class="ph-name">Bridal Lehenga</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change Photo</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'p0')">&#x2715; Remove</button>
+        <div class="uslot-meta"><div class="uslot-meta-name">Bridal — Lehenga Choli</div><div class="uslot-meta-price">Starting Rs.4,999/day</div></div>
+      </div>
+      <div class="uslot p-slot" data-cat="festive" id="p1" onclick="slotClick('p1')">
+        <input type="file" id="p1-f" accept="image/*" onchange="slotLoad('p1')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p class="ph-name">Festive Saree</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'p1')">&#x2715;</button>
+        <div class="uslot-meta"><div class="uslot-meta-name">Festive — Silk Saree</div><div class="uslot-meta-price">Rs.1,499/day</div></div>
+      </div>
+      <div class="uslot p-slot" data-cat="cocktail" id="p2" onclick="slotClick('p2')">
+        <input type="file" id="p2-f" accept="image/*" onchange="slotLoad('p2')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p class="ph-name">Cocktail Gown</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'p2')">&#x2715;</button>
+        <div class="uslot-meta"><div class="uslot-meta-name">Cocktail — Evening Gown</div><div class="uslot-meta-price">Rs.2,499/day</div></div>
+      </div>
+      <div class="uslot p-slot" data-cat="indo-western" id="p3" onclick="slotClick('p3')">
+        <input type="file" id="p3-f" accept="image/*" onchange="slotLoad('p3')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p class="ph-name">Indo-Western</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'p3')">&#x2715;</button>
+        <div class="uslot-meta"><div class="uslot-meta-name">Indo-Western — Sharara</div><div class="uslot-meta-price">Rs.1,999/day</div></div>
+      </div>
+      <div class="uslot p-slot" data-cat="festive" id="p4" onclick="slotClick('p4')">
+        <input type="file" id="p4-f" accept="image/*" onchange="slotLoad('p4')"/>
+        <div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p class="ph-name">Anarkali Suit</p><p class="ph-hint">Click to upload</p></div>
+        <div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>
+        <button class="uslot-rm" onclick="slotRemove(event,'p4')">&#x2715;</button>
+        <div class="uslot-meta"><div class="uslot-meta-name">Festive — Anarkali Suit</div><div class="uslot-meta-price">Rs.1,299/day</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="lbClose(event)">
+  <button class="lb-close" onclick="lbClose()">&#x2715;</button>
+  <img id="lbImg" src="" alt=""/>
+</div>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label reveal">Get In Touch</div>
+        <h2 class="section-title reveal d1">Let's Find Your<br><em>Perfect Look</em></h2>
+        <div class="gold-divider reveal d1"></div>
+        <p class="contact-text reveal d2">Tell us your occasion, preferred style, and date — we'll curate a selection just for you. Styling consultations available in-person and virtually.</p>
+        <div class="contact-detail reveal d2">
+          <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="contact-detail-text"><strong>Visit Us</strong>Chandra Layout, Bengaluru - 560040</div>
+        </div>
+        <div class="contact-detail reveal d2">
+          <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.72 16z"/></svg></div>
+          <div class="contact-detail-text"><strong>Call / WhatsApp</strong>+91 95385 00840</div>
+        </div>
+        <div class="contact-detail reveal d3">
+          <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="contact-detail-text"><strong>Email</strong>shamibusinessventuresprivate@gmail.com</div>
+        </div>
+      </div>
+      <div class="cform reveal d2">
+        <div id="formWrap">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Priya"/></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma"/></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 95385 00840"/></div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select><option value="" disabled selected>Select occasion</option><option>Wedding Guest</option><option>Bridal / Bride</option><option>Festive Celebration</option><option>Cocktail / Party</option><option>Photoshoot</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label>Event Date</label><input type="date"/></div>
+          <div class="form-group"><label>Tell Us More</label><textarea placeholder="Describe your style, colour preferences, or any special requests..."></textarea></div>
+          <button class="form-submit" onclick="submitForm()">Send Enquiry</button>
+        </div>
+        <div class="form-success" id="formSuccess">Thank you — we will be in touch soon!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Style<span> On Lease</span></div>
+  <div class="footer-links">
+    <a href="#about">About</a><a href="#arrivals">New Arrivals</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">2025 Style On Lease. All rights reserved.</p>
+</footer>
+
+<script>
+var cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,label,.uslot,.add-tile,.filter-btn,.bulk-btn').forEach(function(el){
+  el.addEventListener('mouseenter',function(){ring.style.width='54px';ring.style.height='54px';ring.style.borderColor='rgba(201,169,110,.7)';cur.style.transform='translate(-50%,-50%) scale(1.4)';});
+  el.addEventListener('mouseleave',function(){ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(201,169,110,.4)';cur.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+document.getElementById('navLinks').querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open');});});
+window.addEventListener('scroll',function(){
+  var n=document.getElementById('mainNav');
+  if(window.scrollY>60){n.style.background='rgba(10,10,10,.97)';n.style.backdropFilter='blur(12px)';}
+  else{n.style.background='linear-gradient(to bottom,rgba(10,10,10,.95),transparent)';n.style.backdropFilter='blur(2px)';}
+});
+
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+
+function slotClick(id){
+  var slot=document.getElementById(id);
+  if(slot.classList.contains('filled')){
+    var img=slot.querySelector('img.uimg');
+    if(img){lbOpen(img.src);}
+  } else {
+    document.getElementById(id+'-f').click();
+  }
+}
+
+function slotLoad(id){
+  var input=document.getElementById(id+'-f');
+  if(!input.files||!input.files[0]) return;
+  var url=URL.createObjectURL(input.files[0]);
+  applyImage(id,url);
+  input.value='';
+}
+
+function slotRemove(e,id){
+  e.stopPropagation();
+  var slot=document.getElementById(id);
+  var img=slot.querySelector('img.uimg');
+  if(img) img.remove();
+  slot.querySelector('.uslot-ph').style.display='';
+  slot.classList.remove('filled');
+}
+
+function applyImage(id,url){
+  var slot=document.getElementById(id);
+  var old=slot.querySelector('img.uimg');
+  if(old) old.remove();
+  slot.querySelector('.uslot-ph').style.display='none';
+  var img=document.createElement('img');
+  img.src=url; img.className='uimg';
+  var ov=slot.querySelector('.uslot-overlay');
+  slot.insertBefore(img,ov);
+  slot.classList.add('filled');
+}
+
+var arrCount=4;
+function bulkFill(e){
+  Array.from(e.target.files).forEach(function(file){
+    var url=URL.createObjectURL(file);
+    var placed=false;
+    for(var i=0;i<arrCount;i++){
+      var s=document.getElementById('a'+i);
+      if(s&&!s.classList.contains('filled')){applyImage('a'+i,url);placed=true;break;}
+    }
+    if(!placed) createArrivalSlot(url);
+  });
+  e.target.value='';
+}
+
+function addSlot(){createArrivalSlot(null);}
+
+function createArrivalSlot(url){
+  var id='a'+arrCount++;
+  var grid=document.getElementById('arrivalsGrid');
+  var tile=document.getElementById('addTile');
+  var div=document.createElement('div');
+  div.className='uslot g-slot';div.id=id;
+  div.innerHTML='<input type="file" id="'+id+'-f" accept="image/*"/>'
+    +'<div class="uslot-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p class="ph-name">New Outfit</p><p class="ph-hint">Click to upload</p></div>'
+    +'<div class="uslot-overlay"><div class="uslot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Change</span></div></div>'
+    +'<button class="uslot-rm" onclick="slotRemove(event,\''+id+'\')">&#x2715;</button>';
+  grid.insertBefore(div,tile);
+  div.onclick=function(){slotClick(id);};
+  document.getElementById(id+'-f').onchange=function(){slotLoad(id);};
+  if(url) applyImage(id,url);
+}
+
+function lbOpen(src){document.getElementById('lbImg').src=src;document.getElementById('lightbox').classList.add('open');}
+function lbClose(e){if(!e||e.target===document.getElementById('lightbox')||e.target.classList.contains('lb-close')){document.getElementById('lightbox').classList.remove('open');}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('open');});
+
+function filterPF(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  document.querySelectorAll('#pfGrid .uslot').forEach(function(s){
+    s.style.display=(cat==='all'||s.dataset.cat===cat)?'':'none';
+  });
+}
+
+function submitForm(){
+  document.getElementById('formWrap').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
